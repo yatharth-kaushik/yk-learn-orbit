@@ -4032,17 +4032,28 @@ function startBlackHoleCanvas(canvas) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
 
+  if (canvas.parentElement) {
+    canvas.parentElement.style.background =
+      '#05030b url("assets/blackhole-vortex.jpg?v=galaxy-20261203") center / cover no-repeat';
+  }
+  canvas.style.opacity = "0";
+  canvas.style.transition = "opacity 0.25s ease";
+
   let imgW = 1024;
   let imgH = 576;
   let texReady = false;
   const img = new Image();
   img.onload = () => {
-    imgW = img.naturalWidth || 1024;
-    imgH = img.naturalHeight || 576;
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-    texReady = true;
+    try {
+      imgW = img.naturalWidth || 1024;
+      imgH = img.naturalHeight || 576;
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      texReady = true;
+    } catch {
+      texReady = false;
+    }
   };
   img.src = "assets/blackhole-vortex.jpg?v=galaxy-20261203";
 
@@ -4088,6 +4099,7 @@ function startBlackHoleCanvas(canvas) {
       gl.uniform2f(uPtr, pointer.x, pointer.y);
       gl.uniform1f(uPulse, pulse);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      canvas.style.opacity = "1";
     }
 
     if (!reducedMotion) rafId = requestAnimationFrame(render);
@@ -8903,6 +8915,7 @@ function initIntroScreen() {
       }
       gl.uniform1f(uTime, (now - t0) * 0.001);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      introCanvas.classList.add("is-ready");
       rafId = requestAnimationFrame(tick);
     };
     rafId = requestAnimationFrame(tick);

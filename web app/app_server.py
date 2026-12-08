@@ -19,6 +19,9 @@ MAX_REQUEST_BYTES = 60 * 1024 * 1024
 STATIC_ROOT_FILES = {"/styles.css", "/finishing.css", "/accretion.css", "/app.js", "/config.js"}
 ALLOWED_ORIGINS = {
     "https://yklearn-orbit.hf.space",
+    "https://yklearn-orbit.static.hf.space",
+    "https://yklearn-orbit.vercel.app",
+    "https://yk-learn-orbit.vercel.app",
     *(
         o.strip().rstrip("/")
         for o in os.environ.get("ALLOWED_ORIGINS", "").split(",")
@@ -33,6 +36,11 @@ def _is_allowed_origin(origin: str, host: str, forwarded_host: str = "") -> bool
     parsed = urlsplit(origin)
     origin_base = f"{parsed.scheme}://{parsed.netloc}".casefold()
     if origin_base in {o.casefold() for o in ALLOWED_ORIGINS}:
+        return True
+    hostname = (parsed.hostname or "").casefold()
+    if parsed.scheme == "https" and hostname.endswith(".vercel.app") and (
+        hostname.startswith("yklearn-orbit") or hostname.startswith("yk-learn-orbit")
+    ):
         return True
     origin_netloc = parsed.netloc.casefold()
     for candidate_host in (host, forwarded_host):
