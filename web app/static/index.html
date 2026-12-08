@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0814" />
+    <title>YK — JEE Learning Space</title>
+    <link
+      id="siteFavicon"
+      rel="icon"
+      type="image/png"
+      href="assets/favicon-dark.png?v=yk4"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="finishing.css?v=accretion-20261203-4" />
+    <link rel="stylesheet" href="accretion.css?v=accretion-20261203-6" />
+  </head>
+  <body>
+    <!-- First-Visit / Once-Per-Session Intro Screen (English only) -->
+    <div
+      class="intro-overlay"
+      id="introOverlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Welcome to YK JEE Physics"
+      hidden
+    >
+      <canvas class="intro-canvas" id="introCanvas" aria-hidden="true"></canvas>
+      <div class="intro-scrim" aria-hidden="true"></div>
+      <button type="button" class="intro-skip-btn" id="introSkipBtn">
+        Skip →
+      </button>
+      <div class="intro-content">
+        <span class="intro-kicker">YK · JEE PHYSICS</span>
+        <h1 class="intro-headline">
+          <span class="intro-line" id="introLine1">Physics makes sense</span>
+          <span class="intro-line is-accent" id="introLine2"
+            >when you see the why.</span
+          >
+        </h1>
+        <p class="intro-subline" id="introSubline">
+          Ask why. The answers will follow.
+        </p>
+        <button type="button" class="intro-enter-btn" id="introEnterBtn">
+          Enter the World of Knowledge →
+        </button>
+      </div>
+    </div>
+
+    <div class="app-shell">
+      <header class="top-navbar" id="topNavbar">
+        <div class="navbar-inner">
+          <a class="brand" id="brandLink" href="#home" aria-label="YK home">
+            <span class="brand-mark logo-mark">
+              <img
+                class="theme-logo"
+                src="assets/yk-mark-dark.png?v=yk4"
+                alt=""
+              />
+            </span>
+            <span class="brand-text">
+              <b>YK</b>
+              <small>JEE PHYSICS</small>
+            </span>
+          </a>
+
+          <nav class="main-nav" aria-label="Main navigation">
+            <button class="nav-link active" data-page="home">
+              <span data-i18n="home">Home</span>
+            </button>
+            <button class="nav-link" data-page="class11">
+              <span>Class 11</span>
+            </button>
+            <button class="nav-link" data-page="class12">
+              <span>Class 12</span>
+              <span class="nav-soon-pill">Soon</span>
+            </button>
+            <button class="nav-link" data-page="simulations">
+              <span data-i18n="simulations">Simulations</span>
+            </button>
+            <button class="nav-link" data-page="about">
+              <span data-i18n="about">About</span>
+            </button>
+          </nav>
+
+          <div class="top-actions">
+            <span class="exam-pill">
+              <i></i>
+              <span>JEE Main + Advanced</span>
+            </span>
+            <button
+              class="theme-toggle"
+              id="themeToggle"
+              aria-label="Switch to light theme"
+              title="Switch to light theme"
+            >
+              <span id="themeIcon">☀</span>
+            </button>
+            <button
+              class="language-toggle"
+              id="languageToggle"
+              aria-label="Change language"
+            >
+              <span class="lang-globe">◎</span>
+              <span id="languageLabel">EN</span>
+            </button>
+            <button
+              class="mobile-menu"
+              id="mobileMenu"
+              aria-label="Open menu"
+              aria-expanded="false"
+            >
+              ☰
+            </button>
+          </div>
+        </div>
+
+        <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
+          <button class="nav-link active" data-page="home">
+            <span data-i18n="home">Home</span>
+          </button>
+          <button class="nav-link" data-page="class11">
+            <span>Class 11</span>
+          </button>
+          <button class="nav-link" data-page="class12">
+            <span>Class 12</span>
+            <span class="nav-soon-pill">Soon</span>
+          </button>
+          <button class="nav-link" data-page="simulations">
+            <span data-i18n="simulations">Simulations</span>
+          </button>
+          <button class="nav-link" data-page="about">
+            <span data-i18n="about">About</span>
+          </button>
+        </div>
+      </header>
+
+      <span id="crumbCurrent" class="sr-only">Home</span>
+
+      <main class="main-area">
+        <section class="page active" id="homePage">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow">
+                <span class="eyebrow-line"></span>
+                <span data-i18n="eyebrow">YOUR PERSONAL PHYSICS DESK</span>
+              </div>
+              <h1 data-i18n="heroTitle">
+                Physics makes sense<br /><em>when you see the why.</em>
+              </h1>
+            </div>
+
+            <div class="accretion-orbital" aria-hidden="true">
+              <span class="ao-halo"></span>
+              <span class="ao-ring ao-ring-a"></span>
+              <span class="ao-ring ao-ring-b"></span>
+              <span class="ao-ring ao-ring-c"></span>
+              <span class="ao-core"></span>
+              <span class="ao-node ao-node-a"></span>
+              <span class="ao-node ao-node-b"></span>
+              <span class="ao-node ao-node-c"></span>
+              <span class="ao-chip ao-chip-a">F = ma</span>
+              <span class="ao-chip ao-chip-b">v² = u² + 2as</span>
+              <span class="ao-chip ao-chip-c">KE = ½mv²</span>
+            </div>
+          </div>
+
+          <div class="solve-card" id="solveCard">
+            <div class="card-heading">
+              <div>
+                <span class="step-label">
+                  <span data-i18n="quickSolve">QUICK SOLVE</span>
+                </span>
+                <h2 data-i18n="solveTitle">What are you working on?</h2>
+              </div>
+              <span class="drop-badge">Drop · Paste Ctrl+V</span>
+            </div>
+            <label class="sr-only" for="questionInput" data-i18n="questionLabel"
+              >Your physics question</label
+            >
+            <textarea
+              id="questionInput"
+              data-i18n-placeholder="questionPlaceholder"
+              placeholder="Type, paste (Ctrl+V screenshot/text), or drag & drop a PDF/image question here…"
+            ></textarea>
+            <div class="input-footer">
+              <div class="upload-zone" id="uploadZone">
+                <input
+                  id="fileInput"
+                  type="file"
+                  accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp"
+                  multiple
+                  hidden
+                />
+                <button id="uploadButton" class="upload-button" type="button">
+                  <span class="plus">＋</span>
+                  <span data-i18n="addFile">Add file</span>
+                </button>
+                <span class="upload-hint" data-i18n="fileHint"
+                  >PDF or image · drag &amp; drop or Ctrl+V · up to 10 MB</span
+                >
+                <div id="fileList" class="file-list"></div>
+              </div>
+              <button id="solveButton" class="primary-button" type="button">
+                <span data-i18n="solveButton">Solve</span>
+                <span class="button-arrow">↗</span>
+              </button>
+            </div>
+            <div
+              id="solveMessage"
+              class="solve-message"
+              aria-live="polite"
+            ></div>
+          </div>
+
+          <div class="home-quick-grid">
+            <button class="quick-mini-card" id="continueCard" type="button">
+              <span class="quick-mini-label">Continue</span>
+              <strong id="continueTitle">Centre of Mass</strong>
+              <span class="quick-mini-sub" id="continueSub">Chapter 6 · Class 11</span>
+            </button>
+            <button class="quick-mini-card" id="exampleCard" type="button">
+              <span class="quick-mini-label">Try an example</span>
+              <strong id="exampleTitle">Projectile Motion</strong>
+              <span class="quick-mini-sub" id="exampleSub"
+                >u = 20 m/s at 30°, find range</span
+              >
+            </button>
+            <button
+              class="quick-mini-card is-formula"
+              id="importantFormulaCard"
+              type="button"
+            >
+              <span class="quick-mini-label">Important Formula</span>
+              <strong class="quick-formula-text" id="importantFormulaText"
+                >v² = u² + 2as</strong
+              >
+              <span class="quick-mini-sub" id="importantFormulaChapter"
+                >Motion in a Straight Line · Open Sheet →</span
+              >
+            </button>
+          </div>
+
+          <footer class="page-footer">
+            <span>YK</span>
+            <span data-i18n="footerLine"
+              >Made for curious minds preparing for JEE.</span
+            >
+            <span>© 2026</span>
+          </footer>
+        </section>
+
+        <section class="page" id="class11Page">
+          <div class="inner-page-head">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>JEE FOUNDATION
+            </div>
+            <h1>Class 11 <em>Physics</em></h1>
+          </div>
+          <div class="chapter-layout">
+            <div class="chapter-sidebar-panel">
+              <div class="chapter-sidebar-head">
+                <span class="chapter-count-badge" id="chapterCountBadge"
+                  >14 chapters</span
+                >
+              </div>
+              <label class="sr-only" for="chapterSearchInput"
+                >Search chapters</label
+              >
+              <input
+                type="search"
+                id="chapterSearchInput"
+                class="chapter-search-input"
+                placeholder="Search chapters…"
+                autocomplete="off"
+              />
+              <div class="chapter-list" id="chapterList"></div>
+            </div>
+            <aside class="chapter-detail" id="chapterDetail">
+              <div class="detail-empty">
+                <span>◈</span>
+                <h2 data-i18n="selectChapter">Select a chapter</h2>
+                <p data-i18n="selectChapterSub">
+                  Formula Sheet, Flash Cards, Most Important, and Simulation will appear here.
+                </p>
+              </div>
+            </aside>
+          </div>
+          <footer class="page-footer">
+            <span>YK</span><span>JEE Main + Advanced</span><span>© 2026</span>
+          </footer>
+        </section>
+
+        <section class="page" id="class12Page">
+          <div class="coming-page">
+            <span class="coming-orbit">◌</span>
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>THE NEXT CHAPTER
+            </div>
+            <h1>Class 12 <em>is on its way.</em></h1>
+            <p>
+              We’re building this section with the same care—chapter by chapter.
+            </p>
+            <span class="coming-tag">COMING SOON</span>
+            <button class="text-button" data-page="home">
+              ← Back to workspace
+            </button>
+          </div>
+        </section>
+
+        <section class="page" id="simulationsPage">
+          <div class="inner-page-head">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>INTERACTIVE SIMULATIONS
+            </div>
+            <h1>See the idea <em>in motion.</em></h1>
+          </div>
+
+          <div class="sim-top-strips">
+            <div
+              class="sim-chapter-strip"
+              id="simChapterTabs"
+              role="tablist"
+              aria-label="Simulation chapters"
+            ></div>
+            <div
+              class="sim-topic-strip"
+              id="simTabs"
+              role="tablist"
+              aria-label="Topic simulations"
+            ></div>
+          </div>
+
+          <div class="sim-card" id="simStepStage">
+            <div class="sim-stage">
+              <canvas id="simCanvas" aria-label="Physics simulation"></canvas>
+              <div class="sim-stage-label" id="simStageLabel">
+                PROJECTILE MOTION · IDEAL TRAJECTORY
+              </div>
+              <div class="sim-toolbar" id="simToolbar">
+                <button
+                  type="button"
+                  class="sim-tool-btn is-primary"
+                  id="simPlayBtn"
+                >
+                  Pause
+                </button>
+                <button type="button" class="sim-tool-btn" id="simResetBtn">
+                  Reset
+                </button>
+                <div
+                  class="sim-speed-group"
+                  id="simSpeedGroup"
+                  aria-label="Playback speed"
+                >
+                  <button type="button" class="sim-tool-btn" data-speed="0.25">
+                    0.25x
+                  </button>
+                  <button type="button" class="sim-tool-btn" data-speed="0.5">
+                    0.5x
+                  </button>
+                  <button
+                    type="button"
+                    class="sim-tool-btn is-active"
+                    data-speed="1"
+                  >
+                    1x
+                  </button>
+                  <button type="button" class="sim-tool-btn" data-speed="2">
+                    2x
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="sim-tool-btn is-active"
+                  id="simVectorsBtn"
+                >
+                  Vectors &amp; Graphs
+                </button>
+              </div>
+            </div>
+            <div class="sim-controls" id="simControls"></div>
+          </div>
+          <p class="sim-footnote" id="simFootnote">
+            Idealised model. Air resistance is ignored.
+          </p>
+
+          <footer class="page-footer">
+            <span>YK</span><span>Change a value. Build intuition.</span
+            ><span>© 2026</span>
+          </footer>
+        </section>
+
+        <section class="page" id="aboutPage">
+          <div class="about-card">
+            <img
+              class="about-logo theme-logo"
+              src="assets/yk-mark-dark.png"
+              alt="YK mark"
+            />
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>
+              <span data-i18n="aboutEyebrow">ABOUT THIS PROJECT</span>
+            </div>
+            <h1 data-i18n="aboutTitle">
+              A JEE problem solver <em>built to teach.</em>
+            </h1>
+            <p data-i18n="aboutDescription">
+              Created by Yatharth Kaushik, this learning project aims to help
+              JEE students turn a Physics question into a clear, structured
+              solution. It focuses on the given values, units, relevant formula,
+              and working—not only the final number.
+            </p>
+            <h2 class="about-subhead" data-i18n="aboutStepsTitle">
+              Planned question-solving flow
+            </h2>
+            <ol class="about-steps">
+              <li>
+                <b data-i18n="aboutStep1Title">Submit a question</b>
+                <span data-i18n="aboutStep1Text"
+                  >Type it, or provide a PDF or image.</span
+                >
+              </li>
+              <li>
+                <b data-i18n="aboutStep2Title">Extract the information</b>
+                <span data-i18n="aboutStep2Text"
+                  >Groq identifies the language, topic, given values with units,
+                  and what is being asked.</span
+                >
+              </li>
+              <li>
+                <b data-i18n="aboutStep3Title">Route to the coded Physics</b>
+                <span data-i18n="aboutStep3Text"
+                  >The extracted values are passed to the existing chapter
+                  classes and their prewritten formulas.</span
+                >
+              </li>
+              <li>
+                <b data-i18n="aboutStep4Title">Calculate and explain</b>
+                <span data-i18n="aboutStep4Text"
+                  >Python performs the calculation and returns the result with
+                  working. Groq extracts information; it does not solve.</span
+                >
+              </li>
+            </ol>
+            <p class="about-future" data-i18n="aboutFuture">
+              Physics is the first subject; the learning space is planned to
+              grow to Chemistry and Mathematics too.
+            </p>
+            <button class="text-button" data-page="home">
+              ← Back to workspace
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <nav
+        class="mobile-bottom-bar"
+        id="mobileBottomBar"
+        aria-label="Mobile navigation"
+      >
+        <button class="nav-link active" data-page="home">
+          <span>⌂</span><small data-i18n="home">Home</small>
+        </button>
+        <button class="nav-link" data-page="class11">
+          <span>◈</span><small>Class 11</small>
+        </button>
+        <button class="nav-link" data-page="simulations">
+          <span>◉</span><small data-i18n="simulations">Simulations</small>
+        </button>
+        <button class="nav-link" data-page="about">
+          <span>ⓘ</span><small data-i18n="about">About</small>
+        </button>
+      </nav>
+    </div>
+    <script src="config.js?v=1" defer></script>
+    <script src="app.js?v=accretion-20261208-18" defer></script>
+  </body>
+</html>
