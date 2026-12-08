@@ -3843,13 +3843,19 @@ function hideSolveLoading() {
   document.body.classList.remove("is-solving");
 }
 function startBlackHoleCanvas(canvas) {
+  const isMobilePerf =
+    Boolean(window.matchMedia?.("(pointer: coarse)").matches) ||
+    Math.min(window.innerWidth || 9999, window.innerHeight || 9999) < 768;
   const gl =
     canvas.getContext("webgl", {
       alpha: true,
-      antialias: true,
-      powerPreference: "high-performance",
+      antialias: !isMobilePerf,
+      powerPreference: isMobilePerf ? "low-power" : "high-performance",
     }) ||
-    canvas.getContext("experimental-webgl", { alpha: true, antialias: true });
+    canvas.getContext("experimental-webgl", {
+      alpha: true,
+      antialias: !isMobilePerf,
+    });
   if (!gl) return startBlackHole2DFallback(canvas);
 
   const vertSrc = `
@@ -3860,7 +3866,7 @@ function startBlackHoleCanvas(canvas) {
   `;
 
   const fragSrc = `
-    precision highp float;
+    precision ${isMobilePerf ? "mediump" : "highp"} float;
     uniform sampler2D u_tex;
     uniform vec2 u_res;
     uniform vec2 u_imgRes;
@@ -3907,7 +3913,10 @@ function startBlackHoleCanvas(canvas) {
     }
 
     vec3 sampleSharpened(vec2 uv) {
-      vec2 px = 0.75 / max(u_imgRes, vec2(1.0));
+      ${
+        isMobilePerf
+          ? `return texture2D(u_tex, clamp(uv, 0.001, 0.999)).rgb;`
+          : `vec2 px = 0.75 / max(u_imgRes, vec2(1.0));
       vec3 c = sampleBicubic(uv);
       vec3 blur = (
         sampleBicubic(uv + vec2(0.0, px.y)) +
@@ -3915,7 +3924,8 @@ function startBlackHoleCanvas(canvas) {
         sampleBicubic(uv + vec2(px.x, 0.0)) +
         sampleBicubic(uv - vec2(px.x, 0.0))
       ) * 0.25;
-      return clamp(c + (c - blur) * 1.15, 0.0, 1.4);
+      return clamp(c + (c - blur) * 1.15, 0.0, 1.4);`
+      }
     }
 
     vec2 flowSampleOffset(vec2 uv, vec2 center, float phase) {
@@ -4065,7 +4075,7 @@ function startBlackHoleCanvas(canvas) {
   const pointer = { tx: 0, ty: 0, x: 0, y: 0 };
 
   const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const dpr = isMobilePerf ? 1 : Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.floor(window.innerWidth * dpr);
     const h = Math.floor(window.innerHeight * dpr);
     canvas.width = w;
@@ -4086,7 +4096,14 @@ function startBlackHoleCanvas(canvas) {
   window.addEventListener("pointerdown", onDown, { passive: true });
 
   const startTime = performance.now();
+  let lastDraw = 0;
+  const minFrameMs = isMobilePerf ? 32 : 0;
   const render = (now) => {
+    if (minFrameMs && lastDraw && now - lastDraw < minFrameMs) {
+      if (!reducedMotion) rafId = requestAnimationFrame(render);
+      return;
+    }
+    lastDraw = now;
     const t = (now - startTime) * 0.001;
     pointer.x += (pointer.tx - pointer.x) * 0.06;
     pointer.y += (pointer.ty - pointer.y) * 0.06;
@@ -8690,9 +8707,16 @@ function initIntroScreen() {
   $("#introSkipBtn")?.addEventListener("click", dismissIntro);
   $("#introEnterBtn")?.addEventListener("click", dismissIntro);
 
+  const isMobilePerf =
+    Boolean(window.matchMedia?.("(pointer: coarse)").matches) ||
+    Math.min(window.innerWidth || 9999, window.innerHeight || 9999) < 768;
   const introCanvas = $("#introCanvas");
   const gl =
-    introCanvas?.getContext("webgl", { alpha: false, antialias: true }) ||
+    introCanvas?.getContext("webgl", {
+      alpha: false,
+      antialias: !isMobilePerf,
+      powerPreference: isMobilePerf ? "low-power" : "default",
+    }) ||
     introCanvas?.getContext("experimental-webgl");
   if (!gl || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return;
@@ -8703,7 +8727,7 @@ function initIntroScreen() {
     void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
   `;
   const fragSrc = `
-    precision highp float;
+    precision ${isMobilePerf ? "mediump" : "highp"} float;
     uniform sampler2D u_tex;
     uniform vec2 u_res;
     uniform vec2 u_imgRes;
@@ -8748,7 +8772,10 @@ function initIntroScreen() {
     }
 
     vec3 sampleSharp(vec2 uv) {
-      vec2 px = 0.75 / max(u_imgRes, vec2(1.0));
+      ${
+        isMobilePerf
+          ? `return texture2D(u_tex, clamp(uv, 0.001, 0.999)).rgb;`
+          : `vec2 px = 0.75 / max(u_imgRes, vec2(1.0));
       vec3 c = sampleBicubic(uv);
       vec3 blur = (
         sampleBicubic(uv + vec2(0.0, px.y)) +
@@ -8756,7 +8783,8 @@ function initIntroScreen() {
         sampleBicubic(uv + vec2(px.x, 0.0)) +
         sampleBicubic(uv - vec2(px.x, 0.0))
       ) * 0.25;
-      return clamp(c + (c - blur) * 0.75, 0.0, 1.25);
+      return clamp(c + (c - blur) * 0.75, 0.0, 1.25);`
+      }
     }
 
     vec2 rotateRing(vec2 uv, vec2 center, float phase, float aspect) {
@@ -8898,7 +8926,7 @@ function initIntroScreen() {
     gl.uniform2f(uImgRes, img.naturalWidth, img.naturalHeight);
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = isMobilePerf ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       introCanvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
       introCanvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
       gl.viewport(0, 0, introCanvas.width, introCanvas.height);
@@ -8908,11 +8936,18 @@ function initIntroScreen() {
     window.addEventListener("resize", resize);
 
     const t0 = performance.now();
+    let lastDraw = 0;
+    const minFrameMs = isMobilePerf ? 32 : 0;
     const tick = (now) => {
       if (!glAlive) {
         window.removeEventListener("resize", resize);
         return;
       }
+      if (minFrameMs && lastDraw && now - lastDraw < minFrameMs) {
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+      lastDraw = now;
       gl.uniform1f(uTime, (now - t0) * 0.001);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       introCanvas.classList.add("is-ready");
